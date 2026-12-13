@@ -40,5 +40,6 @@
   },
   "peakSampleMiB": 16488,
   "samples": 365,
-  "note": "After the three groups listed in the settings, switched from Klein back to Edit 2511 without restarting the engine. Each case used the starter kit recipe with the outfit in the scene. The execution record includes the intended save node. The test harness used a temporary preview, screened the result, and saved it without metadata."
+  "note": "After the three groups listed in the settings, switched from Klein back to Edit 2511 without restarting the engine. Each case used the starter kit recipe with the outfit in the scene. The execution record includes the intended save node. The test harness used a temporary preview, screened the result, and saved it without metadata.",
+  "workflowRevision": "46fbb034f6e00703481a0d312b58c0fd0168ccde"
 }

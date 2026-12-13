@@ -14,7 +14,7 @@ Choose a character in one of three sets. Each set has 18 editable ComfyUI graphs
 
 [Scenes](examples/costumes-18.jpg) · [Portraits from text](examples/xl-tags-18.jpg). Each sheet follows the game and character order in the table below.
 
-Full-size 4090 samples include [Zhongli](examples/zhongli.png), [Acheron](examples/acheron.png) and [Von Lycaon](examples/von-lycaon.png). Each uses the corresponding scene workflow and the fictional sample. See the [hardware settings](examples/hardware.json).
+The [original 4090 benchmark](https://github.com/ptynow/cumfyui-workflows/tree/46fbb034f6e00703481a0d312b58c0fd0168ccde/workflows) includes [Zhongli](examples/zhongli.png), [Acheron](examples/acheron.png) and [Von Lycaon](examples/von-lycaon.png). The example pictures and [hardware settings](examples/hardware.json) come from that version. The current selfie workflows use revised face instructions and a shared **Details to keep** field. Expect different drawings.
 
 | Game | Companions |
 | --- | --- |
@@ -29,8 +29,8 @@ Full-size 4090 samples include [Zhongli](examples/zhongli.png), [Acheron](exampl
 3. Drag `workflows/zhongli.json` into ComfyUI. Queue one render. The player should have a green Liyue mantle and Zhongli should have a brown coat. The portrait is saved under `output/PartyOfOne/Study/`.
 4. Replace **Your selfie** with a clear, square photo. Leave **Zhongli guide** in place. Use a trusted server or your own computer. A remote server can keep uploads and job history.
 5. The first sampler draws the player in a game-specific outfit. The second sees that drawing and the companion guide. The scene prompt repeats the outfit on the player’s side, which helps keep the two friends distinct. The base workflows contain no description of a fictional participant’s face.
-6. To protect a distinctive trait, add a short sentence to **Player design** and **Scene directions**. For example, use “The player has round red glasses and a straight black bob.” In the scene specify the correct side, as in “The player on the right has round red glasses and a straight black bob.” Replace those features with your own. The player’s side varies by scene. Keep the description short and check the result.
-7. To change the pose, edit the action in **Scene directions** and change the seed on the second **4 steps** sampler. Keep the first seed fixed to reuse the player design. Hands, accessories and eye color can vary.
+6. Leave **Details to keep** blank for the first try. To emphasize a feature, use the teal text field below the selfie. Both passes use the same sentence. For example, try “The player has a short dark moustache, a clean-shaven chin and fine lines under both eyes.” The title tells you which side the player occupies. Leave the `[PLAYER DETAILS]` marker in the two prompt templates. These files use standard ComfyUI nodes. The Telegram app also checks visible details automatically on its own worker.
+7. To change the pose, edit the action in the top box of **Scene directions** and change the seed on the second **4 steps** sampler. Keep the first seed fixed to reuse the player design. Skin color under different lighting, fine lines, facial hair, accessories and hands can still vary.
 
 ## Running Edit 2511 on a 24 GB GPU
 
