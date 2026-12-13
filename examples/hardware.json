@@ -1,0 +1,44 @@
+{
+  "gpu": "GeForce RTX 4090",
+  "settings": {
+    "restartSeconds": 7,
+    "allocator": "PyTorch native",
+    "environment": {
+      "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True"
+    },
+    "flags": [
+      "--disable-cuda-malloc",
+      "--reserve-vram",
+      "7",
+      "--cache-none",
+      "--disable-dynamic-vram",
+      "--disable-fast-disk",
+      "--disable-pinned-memory"
+    ],
+    "order": [
+      "small-e4",
+      "small-e8",
+      "small-k"
+    ]
+  },
+  "examples": {
+    "zhongli": {
+      "sha256": "3a9546307af82f6f7810a125dfc528748c6eafa039bacc4d6b23e82ad3f962d7",
+      "seconds": 59.394,
+      "workflow": "workflows/zhongli.json"
+    },
+    "acheron": {
+      "sha256": "49d1ba60559d5b11e497855c647134cc09142da8578018fc6498ca3aa9d89b35",
+      "seconds": 53.582,
+      "workflow": "workflows/acheron.json"
+    },
+    "von-lycaon": {
+      "sha256": "3bdd246acf2e1890b7724151752dc9bf07a0de52d869b44293f53f15c552ce87",
+      "seconds": 53.015,
+      "workflow": "workflows/von-lycaon.json"
+    }
+  },
+  "peakSampleMiB": 16488,
+  "samples": 365,
+  "note": "After the three groups listed in the settings, switched from Klein back to Edit 2511 without restarting the engine. Each case used the starter kit recipe with the outfit in the scene. The execution record includes the intended save node. The test harness used a temporary preview, screened the result, and saved it without metadata."
+}

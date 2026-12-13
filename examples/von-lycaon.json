@@ -1,0 +1,405 @@
+{
+  "id": "von-lycaon",
+  "variant": "edit4-linked",
+  "seconds": 53.015,
+  "size": 1024,
+  "gpu": "cuda:0 NVIDIA GeForce RTX 4090 : native",
+  "sha256": "3bdd246acf2e1890b7724151752dc9bf07a0de52d869b44293f53f15c552ce87",
+  "graph": {
+    "1": {
+      "class_type": "UNETLoader",
+      "inputs": {
+        "unet_name": "qwen_image_edit_2511_fp8mixed.safetensors",
+        "weight_dtype": "default"
+      },
+      "_meta": {
+        "title": "Qwen Image Edit 2511"
+      }
+    },
+    "2": {
+      "class_type": "CLIPLoader",
+      "inputs": {
+        "clip_name": "qwen_2.5_vl_7b_fp8_scaled.safetensors",
+        "type": "qwen_image",
+        "device": "default"
+      },
+      "_meta": {
+        "title": "Text encoder"
+      }
+    },
+    "3": {
+      "class_type": "VAELoader",
+      "inputs": {
+        "vae_name": "qwen_image_vae.safetensors"
+      },
+      "_meta": {
+        "title": "VAE"
+      }
+    },
+    "28": {
+      "class_type": "LoraLoaderModelOnly",
+      "inputs": {
+        "model": [
+          "1",
+          0
+        ],
+        "lora_name": "Qwen-Image-Edit-2511-Lightning-4steps-V1.0-bf16.safetensors",
+        "strength_model": 1.0
+      },
+      "_meta": {
+        "title": "Lightning \u00b7 4 steps"
+      }
+    },
+    "29": {
+      "class_type": "ModelSamplingAuraFlow",
+      "inputs": {
+        "model": [
+          "28",
+          0
+        ],
+        "shift": 3.1,
+        "sampling": "flow"
+      },
+      "_meta": {
+        "title": "Flow shift"
+      }
+    },
+    "30": {
+      "class_type": "CFGNorm",
+      "inputs": {
+        "model": [
+          "29",
+          0
+        ],
+        "strength": 1.0,
+        "pre_cfg": false
+      },
+      "_meta": {
+        "title": "CFG normalization"
+      }
+    },
+    "5": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "synthetic.png"
+      },
+      "_meta": {
+        "title": "Your selfie"
+      }
+    },
+    "114": {
+      "class_type": "FluxKontextImageScale",
+      "inputs": {
+        "image": [
+          "5",
+          0
+        ]
+      },
+      "_meta": {
+        "title": "Scale first image"
+      }
+    },
+    "108": {
+      "class_type": "TextEncodeQwenImageEditPlus",
+      "inputs": {
+        "clip": [
+          "2",
+          0
+        ],
+        "vae": [
+          "3",
+          0
+        ],
+        "prompt": "Completely redraw this selfie as a record-shop courier in New Eridu, an original playable Zenless Zone Zero agent. One character, centered waist-up, face turned slightly toward the viewer, plain pale background. Make the person into a fully illustrated playable character in the exact 2D anime art style of Zenless Zone Zero. Match the person\u2019s unique facial proportions. Give the person bold variable black ink contours, sharply graphic eyebrows, expressive angular anime eyes with punchy graphic pupil accents, a tiny wedge for the nose, a crooked grin, chunky spiky hair clumps and big hard two-tone shadows. Preserve the identity, age, gender, original complexion and original eye color, hair color, hair silhouette and distinguishing details such as glasses or facial hair from the selfie. Keep distinctive hair streaks. Simplify the actual face into hand-drawn anime shapes. No realistic pores, modeled lips or photographic facial features. Design a completely new outfit for the player. They wear a boxy cropped vermilion and charcoal street racing jacket with a massive folded collar, chunky silver zipper teeth, a wide black diagonal utility strap with safety buckles, a black vinyl record badge and one small acid-yellow cord. A kinetic Zenless Zone Zero New Eridu key visual. Bold black variable-weight contour lines, chunky angular silhouettes, exaggerated foreshortening, graphic hard-edged shadow cuts, saturated pop-color rim lights and subtle halftone in the background. No text.",
+        "image1": [
+          "114",
+          0
+        ]
+      },
+      "_meta": {
+        "title": "Player design"
+      }
+    },
+    "111": {
+      "class_type": "TextEncodeQwenImageEditPlus",
+      "inputs": {
+        "clip": [
+          "2",
+          0
+        ],
+        "vae": [
+          "3",
+          0
+        ],
+        "prompt": "",
+        "image1": [
+          "114",
+          0
+        ]
+      },
+      "_meta": {
+        "title": "Blank guidance"
+      }
+    },
+    "112": {
+      "class_type": "FluxKontextMultiReferenceLatentMethod",
+      "inputs": {
+        "conditioning": [
+          "108",
+          0
+        ],
+        "reference_latents_method": "index_timestep_zero"
+      },
+      "_meta": {
+        "title": "Reference order"
+      }
+    },
+    "113": {
+      "class_type": "FluxKontextMultiReferenceLatentMethod",
+      "inputs": {
+        "conditioning": [
+          "111",
+          0
+        ],
+        "reference_latents_method": "index_timestep_zero"
+      },
+      "_meta": {
+        "title": "Reference order"
+      }
+    },
+    "115": {
+      "class_type": "VAEEncode",
+      "inputs": {
+        "pixels": [
+          "114",
+          0
+        ],
+        "vae": [
+          "3",
+          0
+        ]
+      },
+      "_meta": {
+        "title": "Encode first reference"
+      }
+    },
+    "109": {
+      "class_type": "KSampler",
+      "inputs": {
+        "model": [
+          "30",
+          0
+        ],
+        "positive": [
+          "112",
+          0
+        ],
+        "negative": [
+          "113",
+          0
+        ],
+        "seed": 739232,
+        "steps": 4,
+        "cfg": 1.0,
+        "sampler_name": "euler",
+        "scheduler": "simple",
+        "denoise": 1.0,
+        "latent_image": [
+          "115",
+          0
+        ]
+      },
+      "_meta": {
+        "title": "4 steps"
+      }
+    },
+    "110": {
+      "class_type": "VAEDecode",
+      "inputs": {
+        "samples": [
+          "109",
+          0
+        ],
+        "vae": [
+          "3",
+          0
+        ]
+      },
+      "_meta": {
+        "title": "Player"
+      }
+    },
+    "6": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "party-von-lycaon-a.png"
+      },
+      "_meta": {
+        "title": "Von Lycaon guide"
+      }
+    },
+    "14": {
+      "class_type": "FluxKontextImageScale",
+      "inputs": {
+        "image": [
+          "110",
+          0
+        ]
+      },
+      "_meta": {
+        "title": "Scale first image"
+      }
+    },
+    "8": {
+      "class_type": "TextEncodeQwenImageEditPlus",
+      "inputs": {
+        "clip": [
+          "2",
+          0
+        ],
+        "vae": [
+          "3",
+          0
+        ],
+        "prompt": "Create a single candid two-character illustration in the style of Zenless Zone Zero. Image 1 is on the left. Image 2 is on the right. On the right is Von Lycaon from Zenless Zone Zero, a tall white wolf butler with pointed ears, a long white muzzle, black nose, one vivid red eye, black leather straps across his other eye, swept white fur and a tailored black vest with a white shirt and cravat. Lycaon has white fur and narrow black leather straps on an uncovered white snout. Keep his face unobstructed. On the left keep the other person\u2019s own drawn face, original eye color, skin tone, hair, accessories and costume. The player on the left is a record-shop courier in New Eridu. Only this player wears a boxy cropped vermilion and charcoal street racing jacket with a massive folded collar, chunky silver zipper teeth, a wide black diagonal utility strap with safety buckles, a black vinyl record badge and one small acid-yellow cord. Keep the two designs distinct. Change their poses and expressions. Frame both friends chest-up at a New Eridu video rental shop full of colorful VHS tapes, an old television and striped blue blinds. A front-facing selfie from arm\u2019s length. The two friends look straight into the lens with relaxed smiles, heads at different heights. Cinematic side light with a luminous rim along both silhouettes. Bold graphic ink, large crisp shadows, urban pop colors, streetwear silhouettes and energetic foreshortening. Match the line weight on both characters. Shared light, natural contact shadows, exactly two faces. No writing, logo or speech bubble.",
+        "image1": [
+          "14",
+          0
+        ],
+        "image2": [
+          "6",
+          0
+        ]
+      },
+      "_meta": {
+        "title": "Scene directions"
+      }
+    },
+    "11": {
+      "class_type": "TextEncodeQwenImageEditPlus",
+      "inputs": {
+        "clip": [
+          "2",
+          0
+        ],
+        "vae": [
+          "3",
+          0
+        ],
+        "prompt": "",
+        "image1": [
+          "14",
+          0
+        ],
+        "image2": [
+          "6",
+          0
+        ]
+      },
+      "_meta": {
+        "title": "Blank guidance"
+      }
+    },
+    "12": {
+      "class_type": "FluxKontextMultiReferenceLatentMethod",
+      "inputs": {
+        "conditioning": [
+          "8",
+          0
+        ],
+        "reference_latents_method": "index_timestep_zero"
+      },
+      "_meta": {
+        "title": "Reference order"
+      }
+    },
+    "13": {
+      "class_type": "FluxKontextMultiReferenceLatentMethod",
+      "inputs": {
+        "conditioning": [
+          "11",
+          0
+        ],
+        "reference_latents_method": "index_timestep_zero"
+      },
+      "_meta": {
+        "title": "Reference order"
+      }
+    },
+    "15": {
+      "class_type": "VAEEncode",
+      "inputs": {
+        "pixels": [
+          "14",
+          0
+        ],
+        "vae": [
+          "3",
+          0
+        ]
+      },
+      "_meta": {
+        "title": "Encode first reference"
+      }
+    },
+    "9": {
+      "class_type": "KSampler",
+      "inputs": {
+        "model": [
+          "30",
+          0
+        ],
+        "positive": [
+          "12",
+          0
+        ],
+        "negative": [
+          "13",
+          0
+        ],
+        "seed": 8212438,
+        "steps": 4,
+        "cfg": 1.0,
+        "sampler_name": "euler",
+        "scheduler": "simple",
+        "denoise": 1.0,
+        "latent_image": [
+          "15",
+          0
+        ]
+      },
+      "_meta": {
+        "title": "4 steps"
+      }
+    },
+    "10": {
+      "class_type": "VAEDecode",
+      "inputs": {
+        "samples": [
+          "9",
+          0
+        ],
+        "vae": [
+          "3",
+          0
+        ]
+      },
+      "_meta": {
+        "title": "Portrait"
+      }
+    },
+    "7": {
+      "class_type": "SaveImage",
+      "inputs": {
+        "images": [
+          "10",
+          0
+        ],
+        "filename_prefix": "PartyOfOne/Study/edit4-linked-von-lycaon"
+      },
+      "_meta": {
+        "title": "Save portrait"
+      }
+    }
+  }
+}

@@ -1,0 +1,405 @@
+{
+  "id": "zhongli",
+  "variant": "edit4-linked",
+  "seconds": 59.394,
+  "size": 1024,
+  "gpu": "cuda:0 NVIDIA GeForce RTX 4090 : native",
+  "sha256": "3a9546307af82f6f7810a125dfc528748c6eafa039bacc4d6b23e82ad3f962d7",
+  "graph": {
+    "1": {
+      "class_type": "UNETLoader",
+      "inputs": {
+        "unet_name": "qwen_image_edit_2511_fp8mixed.safetensors",
+        "weight_dtype": "default"
+      },
+      "_meta": {
+        "title": "Qwen Image Edit 2511"
+      }
+    },
+    "2": {
+      "class_type": "CLIPLoader",
+      "inputs": {
+        "clip_name": "qwen_2.5_vl_7b_fp8_scaled.safetensors",
+        "type": "qwen_image",
+        "device": "default"
+      },
+      "_meta": {
+        "title": "Text encoder"
+      }
+    },
+    "3": {
+      "class_type": "VAELoader",
+      "inputs": {
+        "vae_name": "qwen_image_vae.safetensors"
+      },
+      "_meta": {
+        "title": "VAE"
+      }
+    },
+    "28": {
+      "class_type": "LoraLoaderModelOnly",
+      "inputs": {
+        "model": [
+          "1",
+          0
+        ],
+        "lora_name": "Qwen-Image-Edit-2511-Lightning-4steps-V1.0-bf16.safetensors",
+        "strength_model": 1.0
+      },
+      "_meta": {
+        "title": "Lightning \u00b7 4 steps"
+      }
+    },
+    "29": {
+      "class_type": "ModelSamplingAuraFlow",
+      "inputs": {
+        "model": [
+          "28",
+          0
+        ],
+        "shift": 3.1,
+        "sampling": "flow"
+      },
+      "_meta": {
+        "title": "Flow shift"
+      }
+    },
+    "30": {
+      "class_type": "CFGNorm",
+      "inputs": {
+        "model": [
+          "29",
+          0
+        ],
+        "strength": 1.0,
+        "pre_cfg": false
+      },
+      "_meta": {
+        "title": "CFG normalization"
+      }
+    },
+    "5": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "synthetic.png"
+      },
+      "_meta": {
+        "title": "Your selfie"
+      }
+    },
+    "114": {
+      "class_type": "FluxKontextImageScale",
+      "inputs": {
+        "image": [
+          "5",
+          0
+        ]
+      },
+      "_meta": {
+        "title": "Scale first image"
+      }
+    },
+    "108": {
+      "class_type": "TextEncodeQwenImageEditPlus",
+      "inputs": {
+        "clip": [
+          "2",
+          0
+        ],
+        "vae": [
+          "3",
+          0
+        ],
+        "prompt": "Completely redraw this selfie as a traveling cartographer from Liyue, an original playable Genshin Impact character. One character, centered waist-up, face turned slightly toward the viewer, plain pale background. Make the person into a fully illustrated playable character in the exact 2D anime art style of Genshin Impact. Match the person\u2019s unique facial proportions. Give the person fine warm brown contours, tapered lashes, large layered anime irises matching the original eye color, a tiny pointed nose, a serene mouth, airy tapered locks with bright angular highlights and soft peach shadows. Preserve the identity, age, gender, original complexion and original eye color, hair color, hair silhouette and distinguishing details such as glasses or facial hair from the selfie. Keep distinctive hair streaks. Simplify the actual face into hand-drawn anime shapes. No realistic pores, modeled lips or photographic facial features. Design a completely new outfit for the player. They wear an ivory wrap collar under a flowing sea-green silk mantle, gold cloud scroll borders, a crimson knotted tassel, a small faceted turquoise gemstone in a gold filigree setting on one shoulder and a rolled map strap. A bright Genshin Impact event illustration. Use elegant delicate silhouettes, fine tinted ink, two soft-edged painted cel values, dappled light and airy watercolor scenery. No text.",
+        "image1": [
+          "114",
+          0
+        ]
+      },
+      "_meta": {
+        "title": "Player design"
+      }
+    },
+    "111": {
+      "class_type": "TextEncodeQwenImageEditPlus",
+      "inputs": {
+        "clip": [
+          "2",
+          0
+        ],
+        "vae": [
+          "3",
+          0
+        ],
+        "prompt": "",
+        "image1": [
+          "114",
+          0
+        ]
+      },
+      "_meta": {
+        "title": "Blank guidance"
+      }
+    },
+    "112": {
+      "class_type": "FluxKontextMultiReferenceLatentMethod",
+      "inputs": {
+        "conditioning": [
+          "108",
+          0
+        ],
+        "reference_latents_method": "index_timestep_zero"
+      },
+      "_meta": {
+        "title": "Reference order"
+      }
+    },
+    "113": {
+      "class_type": "FluxKontextMultiReferenceLatentMethod",
+      "inputs": {
+        "conditioning": [
+          "111",
+          0
+        ],
+        "reference_latents_method": "index_timestep_zero"
+      },
+      "_meta": {
+        "title": "Reference order"
+      }
+    },
+    "115": {
+      "class_type": "VAEEncode",
+      "inputs": {
+        "pixels": [
+          "114",
+          0
+        ],
+        "vae": [
+          "3",
+          0
+        ]
+      },
+      "_meta": {
+        "title": "Encode first reference"
+      }
+    },
+    "109": {
+      "class_type": "KSampler",
+      "inputs": {
+        "model": [
+          "30",
+          0
+        ],
+        "positive": [
+          "112",
+          0
+        ],
+        "negative": [
+          "113",
+          0
+        ],
+        "seed": 739232,
+        "steps": 4,
+        "cfg": 1.0,
+        "sampler_name": "euler",
+        "scheduler": "simple",
+        "denoise": 1.0,
+        "latent_image": [
+          "115",
+          0
+        ]
+      },
+      "_meta": {
+        "title": "4 steps"
+      }
+    },
+    "110": {
+      "class_type": "VAEDecode",
+      "inputs": {
+        "samples": [
+          "109",
+          0
+        ],
+        "vae": [
+          "3",
+          0
+        ]
+      },
+      "_meta": {
+        "title": "Player"
+      }
+    },
+    "6": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "party-zhongli-a.png"
+      },
+      "_meta": {
+        "title": "Zhongli guide"
+      }
+    },
+    "14": {
+      "class_type": "FluxKontextImageScale",
+      "inputs": {
+        "image": [
+          "6",
+          0
+        ]
+      },
+      "_meta": {
+        "title": "Scale first image"
+      }
+    },
+    "8": {
+      "class_type": "TextEncodeQwenImageEditPlus",
+      "inputs": {
+        "clip": [
+          "2",
+          0
+        ],
+        "vae": [
+          "3",
+          0
+        ],
+        "prompt": "Create a single candid two-character illustration in the style of Genshin Impact. Image 1 is on the left. Image 2 is on the right. On the left is Zhongli from Genshin Impact, a dignified man with narrow amber eyes, fine red eyeliner, long angular dark brown bangs and a low ponytail with amber tips, a long single earring, dark brown tailored coat with geometric gold edging and a faceted amber diamond tie pin. On the right keep the other person\u2019s own drawn face, original eye color, skin tone, hair, accessories and costume. The player on the right is a traveling cartographer from Liyue. Only this player wears an ivory wrap collar under a flowing sea-green silk mantle, gold cloud scroll borders, a crimson knotted tassel, a small faceted turquoise gemstone in a gold filigree setting on one shoulder and a rolled map strap. Keep the two designs distinct. Change their poses and expressions. Frame both friends chest-up at an open-air tea house overlooking the tall stone peaks of Liyue, with a shining stream and wooden lattice windows. Each friend holds a drink in front of their chest. Two drinks low in the foreground clink in a toast, both faces visible above them. Both look at the viewer with different happy expressions. The drinks are two small porcelain cups of warm amber tea. Cinematic side light with a luminous rim along both silhouettes. Warm tinted fine outlines, luminous layered eyes, elegant tapered silhouettes and dappled light in airy watercolor scenery. Match the line weight on both characters. Shared light, natural contact shadows, exactly two faces. No writing, logo or speech bubble.",
+        "image1": [
+          "14",
+          0
+        ],
+        "image2": [
+          "110",
+          0
+        ]
+      },
+      "_meta": {
+        "title": "Scene directions"
+      }
+    },
+    "11": {
+      "class_type": "TextEncodeQwenImageEditPlus",
+      "inputs": {
+        "clip": [
+          "2",
+          0
+        ],
+        "vae": [
+          "3",
+          0
+        ],
+        "prompt": "",
+        "image1": [
+          "14",
+          0
+        ],
+        "image2": [
+          "110",
+          0
+        ]
+      },
+      "_meta": {
+        "title": "Blank guidance"
+      }
+    },
+    "12": {
+      "class_type": "FluxKontextMultiReferenceLatentMethod",
+      "inputs": {
+        "conditioning": [
+          "8",
+          0
+        ],
+        "reference_latents_method": "index_timestep_zero"
+      },
+      "_meta": {
+        "title": "Reference order"
+      }
+    },
+    "13": {
+      "class_type": "FluxKontextMultiReferenceLatentMethod",
+      "inputs": {
+        "conditioning": [
+          "11",
+          0
+        ],
+        "reference_latents_method": "index_timestep_zero"
+      },
+      "_meta": {
+        "title": "Reference order"
+      }
+    },
+    "15": {
+      "class_type": "VAEEncode",
+      "inputs": {
+        "pixels": [
+          "14",
+          0
+        ],
+        "vae": [
+          "3",
+          0
+        ]
+      },
+      "_meta": {
+        "title": "Encode first reference"
+      }
+    },
+    "9": {
+      "class_type": "KSampler",
+      "inputs": {
+        "model": [
+          "30",
+          0
+        ],
+        "positive": [
+          "12",
+          0
+        ],
+        "negative": [
+          "13",
+          0
+        ],
+        "seed": 7329154,
+        "steps": 4,
+        "cfg": 1.0,
+        "sampler_name": "euler",
+        "scheduler": "simple",
+        "denoise": 1.0,
+        "latent_image": [
+          "15",
+          0
+        ]
+      },
+      "_meta": {
+        "title": "4 steps"
+      }
+    },
+    "10": {
+      "class_type": "VAEDecode",
+      "inputs": {
+        "samples": [
+          "9",
+          0
+        ],
+        "vae": [
+          "3",
+          0
+        ]
+      },
+      "_meta": {
+        "title": "Portrait"
+      }
+    },
+    "7": {
+      "class_type": "SaveImage",
+      "inputs": {
+        "images": [
+          "10",
+          0
+        ],
+        "filename_prefix": "PartyOfOne/Study/edit4-linked-zhongli"
+      },
+      "_meta": {
+        "title": "Save portrait"
+      }
+    }
+  }
+}

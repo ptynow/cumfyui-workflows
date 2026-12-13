@@ -1,0 +1,344 @@
+[
+  {
+    "companion": "Yoimiya",
+    "id": "yoimiya",
+    "game": "Genshin Impact",
+    "scene": "Liyue Harbor · Looking up",
+    "seed": 8212480,
+    "playerSeed": 739232,
+    "playerSide": "left",
+    "guide": "party-yoimiya-a.png",
+    "sample": "synthetic.png",
+    "sceneResult": {
+      "path": "results/e-repeat-outfit/edit4-linked-yoimiya.png",
+      "sha256": "2ce71e197ed2c40aa090df86bc3d7045319014b7e55c0e312e601401c0a032f6"
+    },
+    "textResult": {
+      "path": "results/text4-tags/xl-solo-yoimiya.png",
+      "sha256": "217c50a539978866fd8ba516b6508808cb6291a4751853a11d51b67370cce09f"
+    }
+  },
+  {
+    "companion": "Zhongli",
+    "id": "zhongli",
+    "game": "Genshin Impact",
+    "scene": "Tea house · Cheers",
+    "seed": 7329154,
+    "playerSeed": 739232,
+    "playerSide": "right",
+    "guide": "party-zhongli-a.png",
+    "sample": "synthetic.png",
+    "sceneResult": {
+      "path": "results/e-repeat-outfit/edit4-linked-zhongli.png",
+      "sha256": "f0acaf758872f2db01b330a46673528811fc16d87c9c06adb6f0a8ef62326277"
+    },
+    "textResult": {
+      "path": "results/text4-tags/xl-solo-zhongli.png",
+      "sha256": "c2b99ab236a2225436a048b8ef2844107b3e7ca41f71a0aaf3f8b959333280fb"
+    }
+  },
+  {
+    "companion": "Venti",
+    "id": "venti",
+    "game": "Genshin Impact",
+    "scene": "Sumeru · Photobomb",
+    "seed": 8212456,
+    "playerSeed": 739232,
+    "playerSide": "left",
+    "guide": "party-venti-a.png",
+    "sample": "synthetic.png",
+    "sceneResult": {
+      "path": "results/e-repeat-outfit/edit4-linked-venti.png",
+      "sha256": "30f3a6b3094d991d09a785c9b8c40e7f103ea58aa74704a62507bd45ef78a502"
+    },
+    "textResult": {
+      "path": "results/text4-tags/xl-solo-venti.png",
+      "sha256": "71e506c479aa50851ed38fbdb0a6398638a8fc652f83ee066842ef5a60cd67c9"
+    }
+  },
+  {
+    "companion": "Raiden Shogun",
+    "id": "raiden-shogun",
+    "game": "Genshin Impact",
+    "scene": "Wangshu Inn · Eye contact",
+    "seed": 8212580,
+    "playerSeed": 739232,
+    "playerSide": "left",
+    "guide": "party-raiden-shogun-a.png",
+    "sample": "test-subject-a.png",
+    "sceneResult": {
+      "path": "results/e-repeat-outfit/edit4-linked-raiden-shogun.png",
+      "sha256": "f444019e25503bafbac7fce6384913116d03b4b4186a850756a0f412b907e7fb"
+    },
+    "textResult": {
+      "path": "results/text4-tags/xl-solo-raiden-shogun.png",
+      "sha256": "0324ae36d06a39d24686543f99f4972cf16ff2047df08c49d382aa1cde86b7a5"
+    }
+  },
+  {
+    "companion": "Furina",
+    "id": "furina",
+    "game": "Genshin Impact",
+    "scene": "Mondstadt · Selfie",
+    "seed": 8212438,
+    "playerSeed": 739232,
+    "playerSide": "left",
+    "guide": "party-furina-a.png",
+    "sample": "synthetic.png",
+    "sceneResult": {
+      "path": "results/e-repeat-outfit/edit4-linked-furina.png",
+      "sha256": "f2782205d071e88c3fa76b8c25e2091f60cfeaca57c16e03fd2c79356894db18"
+    },
+    "textResult": {
+      "path": "results/text4-tags/xl-solo-furina.png",
+      "sha256": "7510c883de38c987e9afe1d52068ab0fc9d5f745a94076153b2266dd3b8758d1"
+    }
+  },
+  {
+    "companion": "Neuvillette",
+    "id": "neuvillette",
+    "game": "Genshin Impact",
+    "scene": "Inazuma festival · A walk together",
+    "seed": 8212537,
+    "playerSeed": 739232,
+    "playerSide": "left",
+    "guide": "party-neuvillette-b.png",
+    "sample": "test-subject-b.png",
+    "sceneResult": {
+      "path": "results/e-repeat-outfit/edit4-linked-neuvillette.png",
+      "sha256": "f59b98d0daf8438f3121fb866804c4ccba4285818cfa4dc6649c6f864da6b346"
+    },
+    "textResult": {
+      "path": "results/text4-tags/xl-solo-neuvillette.png",
+      "sha256": "496c47413fe3f7c611a07600023de4e1daddce624695a3c0c43865f0682a81b9"
+    }
+  },
+  {
+    "companion": "March 7th",
+    "id": "march-7th",
+    "game": "Honkai: Star Rail",
+    "scene": "Herta Space Station · Eye contact",
+    "seed": 8212580,
+    "playerSeed": 739232,
+    "playerSide": "left",
+    "guide": "party-march-7th-a.png",
+    "sample": "synthetic.png",
+    "sceneResult": {
+      "path": "results/e-repeat-outfit/edit4-linked-march-7th.png",
+      "sha256": "49f5c2101a487b5b9651ecbc2d4926378161929fa8540d4f95458f4cb661dc6b"
+    },
+    "textResult": {
+      "path": "results/text4-tags/xl-solo-march-7th.png",
+      "sha256": "1c38574f4a9bbf3ab6b655d9bf03a8fff260b5c0a361b1254fff514b4cf3ab49"
+    }
+  },
+  {
+    "companion": "Kafka",
+    "id": "kafka",
+    "game": "Honkai: Star Rail",
+    "scene": "Stargazer Navalia · A discovery",
+    "seed": 191743,
+    "playerSeed": 739232,
+    "playerSide": "left",
+    "guide": "party-kafka-b.png",
+    "sample": "synthetic.png",
+    "sceneResult": {
+      "path": "results/e-repeat-outfit/edit4-linked-kafka.png",
+      "sha256": "927bbf7bf3b48f2e4d9ef954c8eb941e588b10fe1b7db761da094688e91cc47d"
+    },
+    "textResult": {
+      "path": "results/text4-tags/xl-solo-kafka.png",
+      "sha256": "8a0bf61762fad555459e2f721455356575840b7148face9945c17773745cceaf"
+    }
+  },
+  {
+    "companion": "Dan Heng",
+    "id": "dan-heng",
+    "game": "Honkai: Star Rail",
+    "scene": "Penacony · Selfie",
+    "seed": 8212438,
+    "playerSeed": 739232,
+    "playerSide": "left",
+    "guide": "party-dan-heng-a.png",
+    "sample": "synthetic.png",
+    "sceneResult": {
+      "path": "results/e-repeat-outfit/edit4-linked-dan-heng.png",
+      "sha256": "8507cc96bcb4ff44e4319f9ee318b16adf4359e928efec2733e187fd12b9498f"
+    },
+    "textResult": {
+      "path": "results/text4-tags/xl-solo-dan-heng.png",
+      "sha256": "28e59f81dd101340a6147d18fa4b3a4775b9d6e909c4710edc651085ff2c9277"
+    }
+  },
+  {
+    "companion": "Firefly",
+    "id": "firefly",
+    "game": "Honkai: Star Rail",
+    "scene": "Cloudford · Shared laugh",
+    "seed": 8212678,
+    "playerSeed": 739232,
+    "playerSide": "left",
+    "guide": "party-firefly-a.png",
+    "sample": "synthetic.png",
+    "sceneResult": {
+      "path": "results/e-repeat-outfit/edit4-linked-firefly.png",
+      "sha256": "665eccee3fbe7e69995a909635a1db310c2cf97551db57b8154d881440aa37ea"
+    },
+    "textResult": {
+      "path": "results/text4-tags/xl-solo-firefly.png",
+      "sha256": "240b7e54ac28faa443cf565e69cd62426719825e487fd82be660a475430672ab"
+    }
+  },
+  {
+    "companion": "Acheron",
+    "id": "acheron",
+    "game": "Honkai: Star Rail",
+    "scene": "Aurum Alley · Back to back",
+    "seed": 8212539,
+    "playerSeed": 739232,
+    "playerSide": "left",
+    "guide": "party-acheron-b.png",
+    "sample": "synthetic.png",
+    "sceneResult": {
+      "path": "results/e-repeat-outfit/edit4-linked-acheron.png",
+      "sha256": "ccbaa66791f33cd9ae083e3d3938ad40fea2c416f9cb61f3d00b6700300e6ba7"
+    },
+    "textResult": {
+      "path": "results/text4-tags/xl-solo-acheron.png",
+      "sha256": "0b4e233eefdd803c15fadd1015d3be4fd0786bb415fea1e66c761b036689945b"
+    }
+  },
+  {
+    "companion": "Aventurine",
+    "id": "aventurine",
+    "game": "Honkai: Star Rail",
+    "scene": "Golden Hour café · Cheers",
+    "seed": 7329154,
+    "playerSeed": 739232,
+    "playerSide": "right",
+    "guide": "party-aventurine-a.png",
+    "sample": "test-subject-b.png",
+    "sceneResult": {
+      "path": "results/e-repeat-outfit/edit4-linked-aventurine.png",
+      "sha256": "05f0ef607d343c1ec8577e5763e9c3c0dfa763900cf4ad4995190a2887e7aba6"
+    },
+    "textResult": {
+      "path": "results/text4-tags/xl-solo-aventurine.png",
+      "sha256": "e4ffe7ed1ba4ec0846b3f72d6da8896d15524d18e39ca0f2ab35ecbd4630a51c"
+    }
+  },
+  {
+    "companion": "Nicole Demara",
+    "id": "nicole-demara",
+    "game": "Zenless Zone Zero",
+    "scene": "Lumina Square · Shared laugh",
+    "seed": 8212678,
+    "playerSeed": 739232,
+    "playerSide": "left",
+    "guide": "party-nicole-demara-a.png",
+    "sample": "synthetic.png",
+    "sceneResult": {
+      "path": "results/e-repeat-outfit/edit4-linked-nicole-demara.png",
+      "sha256": "f33570b6aa543a90f37669c096e098e148cab690a0261ed8f19d6ccc8bac3b51"
+    },
+    "textResult": {
+      "path": "results/text4-tags/xl-solo-nicole-demara.png",
+      "sha256": "b7788f537a13aa47efeb6bedef35f75ca61306a149a9714dd85c9161c96d9520"
+    }
+  },
+  {
+    "companion": "Anby Demara",
+    "id": "anby-demara",
+    "game": "Zenless Zone Zero",
+    "scene": "Port Elpis · Back to back",
+    "seed": 8212539,
+    "playerSeed": 739232,
+    "playerSide": "left",
+    "guide": "party-anby-demara-b.png",
+    "sample": "synthetic.png",
+    "sceneResult": {
+      "path": "results/e-repeat-outfit/edit4-linked-anby-demara.png",
+      "sha256": "0254cd2fd823efbab1ad6f51f509cccdb89453ee96926899c499b7b19c84c899"
+    },
+    "textResult": {
+      "path": "results/text4-tags/xl-solo-anby-demara.png",
+      "sha256": "44b2c9019febbfb5cd1cc2c859ad08a5977ba0995102a2198c9452820a8c47b3"
+    }
+  },
+  {
+    "companion": "Billy Kid",
+    "id": "billy-kid",
+    "game": "Zenless Zone Zero",
+    "scene": "Music store · Victory pose",
+    "seed": 582125,
+    "playerSeed": 739232,
+    "playerSide": "right",
+    "guide": "party-billy-kid-a.png",
+    "sample": "synthetic.png",
+    "sceneResult": {
+      "path": "results/e-repeat-outfit/edit4-linked-billy-kid.png",
+      "sha256": "411959d6cee64db97fdc30b8b78c4d9f7dbf5bfc84e2a74cc674c01863b72e2f"
+    },
+    "textResult": {
+      "path": "results/text4-tags/xl-solo-billy-kid.png",
+      "sha256": "ef063af23310e1cff08fb1caf8d2204a4eb9c1bab553377ce4795b50359f98e4"
+    }
+  },
+  {
+    "companion": "Hoshimi Miyabi",
+    "id": "hoshimi-miyabi",
+    "game": "Zenless Zone Zero",
+    "scene": "Godfinger arcade · Eye contact",
+    "seed": 8212580,
+    "playerSeed": 739232,
+    "playerSide": "left",
+    "guide": "party-hoshimi-miyabi-a.png",
+    "sample": "synthetic.png",
+    "sceneResult": {
+      "path": "results/e-repeat-outfit/edit4-linked-hoshimi-miyabi.png",
+      "sha256": "cbfa7eda852b8d336749bf3a59b9b39b071a4b995338aeb94ed271c648732970"
+    },
+    "textResult": {
+      "path": "results/text4-tags/xl-solo-hoshimi-miyabi.png",
+      "sha256": "6e9f64f1481f2c9022caa9dfc2cccbb565927980d34ff27b4223ff9b3635ec95"
+    }
+  },
+  {
+    "companion": "Zhu Yuan",
+    "id": "zhu-yuan",
+    "game": "Zenless Zone Zero",
+    "scene": "Sixth Street · A walk together",
+    "seed": 8212537,
+    "playerSeed": 739232,
+    "playerSide": "left",
+    "guide": "party-zhu-yuan-b.png",
+    "sample": "test-subject-a.png",
+    "sceneResult": {
+      "path": "results/e-repeat-outfit/edit4-linked-zhu-yuan.png",
+      "sha256": "1d1ba4f8fd83f09cc9844b4d40d2b693fc703ae85530ca067b1ee77ce51259d0"
+    },
+    "textResult": {
+      "path": "results/text4-tags/xl-solo-zhu-yuan.png",
+      "sha256": "e614414c9794dad2626f903acb675158c32ee36da88569f55d82457655a2eac0"
+    }
+  },
+  {
+    "companion": "Von Lycaon",
+    "id": "von-lycaon",
+    "game": "Zenless Zone Zero",
+    "scene": "Video store · Selfie",
+    "seed": 8212438,
+    "playerSeed": 739232,
+    "playerSide": "left",
+    "guide": "party-von-lycaon-a.png",
+    "sample": "synthetic.png",
+    "sceneResult": {
+      "path": "results/e-repeat-outfit/edit4-linked-von-lycaon.png",
+      "sha256": "ca6b4757bdcf8969a2d5c31da9aa93a5b2c1cadf92cc5bee11942bdd40f39ff8"
+    },
+    "textResult": {
+      "path": "results/text4-tags/xl-solo-von-lycaon.png",
+      "sha256": "f13b3aab4fe0985bb2194541f627a5a6e69bdcba5cd5cfcb8e37efb5194e7006"
+    }
+  }
+]

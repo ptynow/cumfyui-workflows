@@ -1,0 +1,405 @@
+{
+  "id": "acheron",
+  "variant": "edit4-linked",
+  "seconds": 53.582,
+  "size": 1024,
+  "gpu": "cuda:0 NVIDIA GeForce RTX 4090 : native",
+  "sha256": "49d1ba60559d5b11e497855c647134cc09142da8578018fc6498ca3aa9d89b35",
+  "graph": {
+    "1": {
+      "class_type": "UNETLoader",
+      "inputs": {
+        "unet_name": "qwen_image_edit_2511_fp8mixed.safetensors",
+        "weight_dtype": "default"
+      },
+      "_meta": {
+        "title": "Qwen Image Edit 2511"
+      }
+    },
+    "2": {
+      "class_type": "CLIPLoader",
+      "inputs": {
+        "clip_name": "qwen_2.5_vl_7b_fp8_scaled.safetensors",
+        "type": "qwen_image",
+        "device": "default"
+      },
+      "_meta": {
+        "title": "Text encoder"
+      }
+    },
+    "3": {
+      "class_type": "VAELoader",
+      "inputs": {
+        "vae_name": "qwen_image_vae.safetensors"
+      },
+      "_meta": {
+        "title": "VAE"
+      }
+    },
+    "28": {
+      "class_type": "LoraLoaderModelOnly",
+      "inputs": {
+        "model": [
+          "1",
+          0
+        ],
+        "lora_name": "Qwen-Image-Edit-2511-Lightning-4steps-V1.0-bf16.safetensors",
+        "strength_model": 1.0
+      },
+      "_meta": {
+        "title": "Lightning \u00b7 4 steps"
+      }
+    },
+    "29": {
+      "class_type": "ModelSamplingAuraFlow",
+      "inputs": {
+        "model": [
+          "28",
+          0
+        ],
+        "shift": 3.1,
+        "sampling": "flow"
+      },
+      "_meta": {
+        "title": "Flow shift"
+      }
+    },
+    "30": {
+      "class_type": "CFGNorm",
+      "inputs": {
+        "model": [
+          "29",
+          0
+        ],
+        "strength": 1.0,
+        "pre_cfg": false
+      },
+      "_meta": {
+        "title": "CFG normalization"
+      }
+    },
+    "5": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "synthetic.png"
+      },
+      "_meta": {
+        "title": "Your selfie"
+      }
+    },
+    "114": {
+      "class_type": "FluxKontextImageScale",
+      "inputs": {
+        "image": [
+          "5",
+          0
+        ]
+      },
+      "_meta": {
+        "title": "Scale first image"
+      }
+    },
+    "108": {
+      "class_type": "TextEncodeQwenImageEditPlus",
+      "inputs": {
+        "clip": [
+          "2",
+          0
+        ],
+        "vae": [
+          "3",
+          0
+        ],
+        "prompt": "Completely redraw this selfie as a celestial navigator aboard the Astral Express, an original playable Honkai: Star Rail character. One character, centered waist-up, face turned slightly toward the viewer, plain pale background. Make the person into a fully illustrated playable character in the exact 2D anime art style of Honkai: Star Rail. Match the person\u2019s unique facial proportions. Give the person slender angular face planes, long upper eyelids, anime irises in the selfie\u2019s original eye color with narrow prismatic highlights, a tiny angled nose mark, a minimal mouth, layered blade-shaped bangs and precise cool lavender cel shadows. Preserve the identity, age, gender, original complexion and original eye color, hair color, hair silhouette and distinguishing details such as glasses or facial hair from the selfie. Keep distinctive hair streaks. Simplify the actual face into hand-drawn anime shapes. No realistic pores, modeled lips or photographic facial features. Design a completely new outfit for the player. They wear a tailored asymmetrical midnight navy and ivory conductor coat over a fitted black high neck, a cobalt inner lapel, brass piping, a gold star compass brooch, a fine chain and a clipped gold train ticket. A polished Honkai: Star Rail story illustration. Precise tapered line art, faceted cool shadows, prismatic highlights in both sets of eyes, sharply lit ornate metal trims, cinematic violet edge light and depth. No text.",
+        "image1": [
+          "114",
+          0
+        ]
+      },
+      "_meta": {
+        "title": "Player design"
+      }
+    },
+    "111": {
+      "class_type": "TextEncodeQwenImageEditPlus",
+      "inputs": {
+        "clip": [
+          "2",
+          0
+        ],
+        "vae": [
+          "3",
+          0
+        ],
+        "prompt": "",
+        "image1": [
+          "114",
+          0
+        ]
+      },
+      "_meta": {
+        "title": "Blank guidance"
+      }
+    },
+    "112": {
+      "class_type": "FluxKontextMultiReferenceLatentMethod",
+      "inputs": {
+        "conditioning": [
+          "108",
+          0
+        ],
+        "reference_latents_method": "index_timestep_zero"
+      },
+      "_meta": {
+        "title": "Reference order"
+      }
+    },
+    "113": {
+      "class_type": "FluxKontextMultiReferenceLatentMethod",
+      "inputs": {
+        "conditioning": [
+          "111",
+          0
+        ],
+        "reference_latents_method": "index_timestep_zero"
+      },
+      "_meta": {
+        "title": "Reference order"
+      }
+    },
+    "115": {
+      "class_type": "VAEEncode",
+      "inputs": {
+        "pixels": [
+          "114",
+          0
+        ],
+        "vae": [
+          "3",
+          0
+        ]
+      },
+      "_meta": {
+        "title": "Encode first reference"
+      }
+    },
+    "109": {
+      "class_type": "KSampler",
+      "inputs": {
+        "model": [
+          "30",
+          0
+        ],
+        "positive": [
+          "112",
+          0
+        ],
+        "negative": [
+          "113",
+          0
+        ],
+        "seed": 739232,
+        "steps": 4,
+        "cfg": 1.0,
+        "sampler_name": "euler",
+        "scheduler": "simple",
+        "denoise": 1.0,
+        "latent_image": [
+          "115",
+          0
+        ]
+      },
+      "_meta": {
+        "title": "4 steps"
+      }
+    },
+    "110": {
+      "class_type": "VAEDecode",
+      "inputs": {
+        "samples": [
+          "109",
+          0
+        ],
+        "vae": [
+          "3",
+          0
+        ]
+      },
+      "_meta": {
+        "title": "Player"
+      }
+    },
+    "6": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "party-acheron-b.png"
+      },
+      "_meta": {
+        "title": "Acheron guide"
+      }
+    },
+    "14": {
+      "class_type": "FluxKontextImageScale",
+      "inputs": {
+        "image": [
+          "110",
+          0
+        ]
+      },
+      "_meta": {
+        "title": "Scale first image"
+      }
+    },
+    "8": {
+      "class_type": "TextEncodeQwenImageEditPlus",
+      "inputs": {
+        "clip": [
+          "2",
+          0
+        ],
+        "vae": [
+          "3",
+          0
+        ],
+        "prompt": "Create a single candid two-character illustration in the style of Honkai: Star Rail. Image 1 is on the left. Image 2 is on the right. On the right is Acheron from Honkai: Star Rail, a reserved woman with a lavender eye, long dark indigo hair sweeping over one eye, vivid violet streaks, a silver and red hair ornament, black choker, dark high-neck top and structured white coat. On the left keep the other person\u2019s own drawn face, original eye color, skin tone, hair, accessories and costume. The player on the left is a celestial navigator aboard the Astral Express. Only this player wears a tailored asymmetrical midnight navy and ivory conductor coat over a fitted black high neck, a cobalt inner lapel, brass piping, a gold star compass brooch, a fine chain and a clipped gold train ticket. Keep the two designs distinct. Change their poses and expressions. Frame both friends chest-up at a busy tea stall in Aurum Alley, red lanterns, carved jade panels and steam rising from bamboo baskets. A confident back-to-back friends portrait. Their backs touch, torsos turned away from each other. Each looks back past one shoulder towards the viewer with a slight mischievous smile. Gentle diffused light on both faces, cool shadows and bright catchlights. Precise sharp line work, faceted cool shadows, polished metal trim and a cinematic violet edge light. Match the line weight on both characters. Shared light, natural contact shadows, exactly two faces. No writing, logo or speech bubble.",
+        "image1": [
+          "14",
+          0
+        ],
+        "image2": [
+          "6",
+          0
+        ]
+      },
+      "_meta": {
+        "title": "Scene directions"
+      }
+    },
+    "11": {
+      "class_type": "TextEncodeQwenImageEditPlus",
+      "inputs": {
+        "clip": [
+          "2",
+          0
+        ],
+        "vae": [
+          "3",
+          0
+        ],
+        "prompt": "",
+        "image1": [
+          "14",
+          0
+        ],
+        "image2": [
+          "6",
+          0
+        ]
+      },
+      "_meta": {
+        "title": "Blank guidance"
+      }
+    },
+    "12": {
+      "class_type": "FluxKontextMultiReferenceLatentMethod",
+      "inputs": {
+        "conditioning": [
+          "8",
+          0
+        ],
+        "reference_latents_method": "index_timestep_zero"
+      },
+      "_meta": {
+        "title": "Reference order"
+      }
+    },
+    "13": {
+      "class_type": "FluxKontextMultiReferenceLatentMethod",
+      "inputs": {
+        "conditioning": [
+          "11",
+          0
+        ],
+        "reference_latents_method": "index_timestep_zero"
+      },
+      "_meta": {
+        "title": "Reference order"
+      }
+    },
+    "15": {
+      "class_type": "VAEEncode",
+      "inputs": {
+        "pixels": [
+          "14",
+          0
+        ],
+        "vae": [
+          "3",
+          0
+        ]
+      },
+      "_meta": {
+        "title": "Encode first reference"
+      }
+    },
+    "9": {
+      "class_type": "KSampler",
+      "inputs": {
+        "model": [
+          "30",
+          0
+        ],
+        "positive": [
+          "12",
+          0
+        ],
+        "negative": [
+          "13",
+          0
+        ],
+        "seed": 8212539,
+        "steps": 4,
+        "cfg": 1.0,
+        "sampler_name": "euler",
+        "scheduler": "simple",
+        "denoise": 1.0,
+        "latent_image": [
+          "15",
+          0
+        ]
+      },
+      "_meta": {
+        "title": "4 steps"
+      }
+    },
+    "10": {
+      "class_type": "VAEDecode",
+      "inputs": {
+        "samples": [
+          "9",
+          0
+        ],
+        "vae": [
+          "3",
+          0
+        ]
+      },
+      "_meta": {
+        "title": "Portrait"
+      }
+    },
+    "7": {
+      "class_type": "SaveImage",
+      "inputs": {
+        "images": [
+          "10",
+          0
+        ],
+        "filename_prefix": "PartyOfOne/Study/edit4-linked-acheron"
+      },
+      "_meta": {
+        "title": "Save portrait"
+      }
+    }
+  }
+}
